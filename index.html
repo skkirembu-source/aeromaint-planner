@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AeroMaint | Resource Planner</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">AM</div>
+        <div>
+          <strong>AeroMaint</strong>
+          <span>Maintenance Planning</span>
+        </div>
+      </div>
+      <nav>
+        <button class="nav-item active" data-view="dashboard"><span>▦</span> Dashboard</button>
+        <button class="nav-item" data-view="work"><span>◫</span> Work Packages</button>
+        <button class="nav-item" data-view="resources"><span>♙</span> Resources</button>
+        <button class="nav-item" data-view="reports"><span>▥</span> Reports</button>
+      </nav>
+      <div class="sidebar-footer">
+        <span class="status-dot"></span>
+        <div><strong>Planning system</strong><small>All changes saved locally</small></div>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">OPERATIONS / MAINTENANCE CONTROL</p>
+          <h1>Resource Planning</h1>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-button" id="themeButton" title="Toggle theme">☾</button>
+          <button class="primary-button" id="addTaskButton">+ Add work package</button>
+        </div>
+      </header>
+
+      <section class="summary-grid">
+        <article class="summary-card"><span class="summary-icon blue">◷</span><div><small>Planned hours</small><strong id="plannedHours">0 h</strong><p id="plannedSubtext">Across 0 work packages</p></div></article>
+        <article class="summary-card"><span class="summary-icon amber">♙</span><div><small>Technician utilization</small><strong id="utilization">0%</strong><p id="utilizationSubtext">0 of 0 available hours</p></div></article>
+        <article class="summary-card"><span class="summary-icon green">✓</span><div><small>Aircraft readiness</small><strong id="readiness">0%</strong><p>Estimated on-schedule rate</p></div></article>
+        <article class="summary-card"><span class="summary-icon red">!</span><div><small>At-risk packages</small><strong id="riskCount">0</strong><p>Need schedule attention</p></div></article>
+      </section>
+
+      <section class="planner-grid">
+        <article class="panel schedule-panel">
+          <div class="panel-header">
+            <div><p class="eyebrow">WEEKLY VIEW</p><h2 id="weekTitle">Maintenance schedule</h2></div>
+            <div class="week-controls">
+              <button class="icon-button" id="previousWeek" aria-label="Previous week">‹</button>
+              <button class="small-button" id="todayButton">Today</button>
+              <button class="icon-button" id="nextWeek" aria-label="Next week">›</button>
+            </div>
+          </div>
+          <div class="schedule" id="schedule"></div>
+        </article>
+
+        <article class="panel capacity-panel">
+          <div class="panel-header"><div><p class="eyebrow">CAPACITY</p><h2>Team utilization</h2></div></div>
+          <div id="capacityList" class="capacity-list"></div>
+        </article>
+      </section>
+
+      <section class="panel work-panel">
+        <div class="panel-header">
+          <div><p class="eyebrow">ACTIVE WORK</p><h2>Work packages</h2></div>
+          <div class="filters">
+            <input id="searchInput" type="search" placeholder="Search registration or task" />
+            <select id="statusFilter" aria-label="Filter by status">
+              <option value="all">All statuses</option>
+              <option value="Scheduled">Scheduled</option>
+              <option value="In progress">In progress</option>
+              <option value="Completed">Completed</option>
+              <option value="At risk">At risk</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Aircraft / Package</th><th>Team</th><th>Hours</th><th>Start</th><th>Status</th><th></th></tr></thead>
+            <tbody id="taskTable"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="taskDialog">
+      <form method="dialog" id="taskForm">
+        <div class="dialog-header"><div><p class="eyebrow">WORK PACKAGE</p><h2 id="dialogTitle">Add work package</h2></div><button type="button" class="icon-button" id="closeDialog">×</button></div>
+        <input type="hidden" id="taskId" />
+        <div class="form-grid">
+          <label>Aircraft registration<input id="aircraftInput" required placeholder="e.g. G-ABCD" /></label>
+          <label>Package title<input id="titleInput" required placeholder="e.g. 100-hour inspection" /></label>
+          <label>Team<select id="teamInput"><option>Line Maintenance</option><option>Avionics</option><option>Structures</option><option>Engine</option><option>Cabin</option></select></label>
+          <label>Planned hours<input id="hoursInput" required type="number" min="0.5" step="0.5" value="8" /></label>
+          <label>Start date<input id="startInput" required type="date" /></label>
+          <label>Status<select id="statusInput"><option>Scheduled</option><option>In progress</option><option>Completed</option><option>At risk</option></select></label>
+          <label class="wide">Lead technician<input id="leadInput" placeholder="Technician name" /></label>
+        </div>
+        <div class="dialog-actions"><button type="button" class="small-button" id="cancelDialog">Cancel</button><button type="submit" class="primary-button">Save work package</button></div>
+      </form>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
